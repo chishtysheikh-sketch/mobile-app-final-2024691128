@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/meal.dart';
+import '../services/favorites_storage.dart';
 import '../services/meal_api.dart';
 
 class MealDetailScreen extends StatefulWidget {
@@ -14,10 +15,12 @@ class MealDetailScreen extends StatefulWidget {
 
 class _MealDetailScreenState extends State<MealDetailScreen> {
   final MealApi api = MealApi();
+  final FavoritesStorage storage = FavoritesStorage();
 
   bool isLoading = true;
   String? errorMessage;
   Meal? meal;
+  bool isFav = false;
 
   @override
   void initState() {
@@ -33,9 +36,11 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
 
     try {
       final result = await api.fetchMealDetail(widget.mealId);
+      final saved = await storage.isFavorite(widget.mealId);
       if (!mounted) return;
       setState(() {
         meal = result;
+        isFav = saved;
         isLoading = false;
       });
     } catch (e) {
@@ -47,10 +52,29 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
     }
   }
 
+  Future<void> onFavoritePressed() async {
+    await storage.toggleFavorite(meal!);
+    if (!mounted) return;
+    setState(() {
+      isFav = !isFav;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Meal Details')),
+      appBar: AppBar(
+        title: const Text('Meal Details'),
+        actions: [
+          if (meal != null)
+            IconButton(
+              onPressed: onFavoritePressed,
+              icon: isFav
+                  ? const Icon(Icons.favorite, color: Colors.red)
+                  : const Icon(Icons.favorite_border),
+            ),
+        ],
+      ),
       body: buildBody(),
     );
   }
