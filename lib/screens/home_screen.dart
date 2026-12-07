@@ -52,7 +52,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('HuNgry'),
+        title: const Text('HuNgrY'),
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline),

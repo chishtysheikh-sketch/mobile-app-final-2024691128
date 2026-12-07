@@ -14,10 +14,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'HuNgry',
+      title: 'HuNgrY',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color.fromARGB(255, 10, 10, 10),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color.fromARGB(255, 46, 164, 248),
+          foregroundColor: Color.fromARGB(255, 2, 1, 8),
+        ),
       ),
       home: const MainScreen(),
     );
