@@ -16,6 +16,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   final FavoritesStorage storage = FavoritesStorage();
 
   bool isLoading = true;
+  String? errorMessage;
   List<Meal> favorites = [];
 
   @override
@@ -25,12 +26,25 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   }
 
   Future<void> loadFavorites() async {
-    final result = await storage.getFavorites();
-    if (!mounted) return;
     setState(() {
-      favorites = result;
-      isLoading = false;
+      isLoading = true;
+      errorMessage = null;
     });
+
+    try {
+      final result = await storage.getFavorites();
+      if (!mounted) return;
+      setState(() {
+        favorites = result;
+        isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        errorMessage = 'Could not load your favorites. Please try again.';
+        isLoading = false;
+      });
+    }
   }
 
   @override
@@ -44,6 +58,25 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   Widget buildBody() {
     if (isLoading) {
       return const Center(child: CircularProgressIndicator());
+    }
+
+    if (errorMessage != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(errorMessage!, textAlign: TextAlign.center),
+              const SizedBox(height: 12),
+              ElevatedButton(
+                onPressed: loadFavorites,
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
+      );
     }
 
     if (favorites.isEmpty) {
