@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/category.dart';
 import '../services/meal_api.dart';
+import 'about_screen.dart';
 import 'meal_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -50,7 +51,20 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Recipe Explorer')),
+      appBar: AppBar(
+        title: const Text('HuNgry'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AboutScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: buildBody(),
     );
   }
