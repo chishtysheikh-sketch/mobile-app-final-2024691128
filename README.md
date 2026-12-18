@@ -19,8 +19,9 @@ flutter run
 ## Screenshots
 
 | Home | Meal list | Meal details |
-|---|---|---|
-| ![Home](screenshots/home.png) | ![Meal list](screenshots/meal_list.png) | ![Meal details](screenshots/meal_detail.png) |
+|:---:|:---:|:---:|
+| <img src="screenshots/home.png" alt="Home" width="250"> | <img src="screenshots/meal_list.png" alt="Meal list" width="250"> | <img src="screenshots/meal_detail.png" alt="Meal details" width="250"> |
+| Browse meal categories and search meals by name | See all meals in the chosen category | Read the full recipe and save it to favorites |
 
 ## Optional extensions
 
