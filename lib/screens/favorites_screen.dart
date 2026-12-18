@@ -50,7 +50,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Favorites')),
+      appBar: AppBar(title: Text('My Favourite ${favorites.length}')),
       body: buildBody(),
     );
   }
