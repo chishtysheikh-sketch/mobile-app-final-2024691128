@@ -17,7 +17,7 @@ class MealCard extends StatelessWidget {
         leading: ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: Image.network(
-            meal.thumbnail,
+            meal.image,
             width: 60,
             height: 60,
             fit: BoxFit.cover,

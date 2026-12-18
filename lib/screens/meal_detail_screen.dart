@@ -111,7 +111,7 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Image.network(
-            m.thumbnail,
+            m.image,
             errorBuilder: (context, error, stackTrace) =>
                 const Icon(Icons.broken_image, size: 100),
           ),

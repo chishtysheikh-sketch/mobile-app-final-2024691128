@@ -1,22 +1,15 @@
 class Category {
   final String id;
   final String name;
-  final String imageUrl;
-  final String description;
+  final String image;
 
-  Category({
-    required this.id,
-    required this.name,
-    required this.imageUrl,
-    required this.description,
-  });
+  Category({required this.id, required this.name, required this.image});
 
   factory Category.fromJson(Map<String, dynamic> json) {
     return Category(
       id: json['idCategory'] ?? '',
       name: json['strCategory'] ?? '',
-      imageUrl: json['strCategoryThumb'] ?? '',
-      description: json['strCategoryDescription'] ?? '',
+      image: json['strCategoryThumb'] ?? '',
     );
   }
 }

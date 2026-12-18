@@ -121,7 +121,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 Expanded(
                   child: Image.network(
-                    category.imageUrl,
+                    category.image,
                     fit: BoxFit.contain,
                     errorBuilder: (context, error, stackTrace) =>
                         const Icon(Icons.broken_image, size: 48),
