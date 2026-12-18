@@ -21,7 +21,7 @@ class MyApp extends StatelessWidget {
           seedColor: const Color.fromARGB(255, 10, 10, 10),
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color.fromARGB(255, 46, 164, 248),
+          backgroundColor: Color.fromARGB(255, 249, 4, 4),
           foregroundColor: Color.fromARGB(255, 2, 1, 8),
         ),
       ),
