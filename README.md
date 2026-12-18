@@ -18,10 +18,10 @@ flutter run
 
 ## Screenshots
 
-| Home | Meal list | Meal details |
-|:---:|:---:|:---:|
-| <img src="screenshots/home.png" alt="Home" width="250"> | <img src="screenshots/meal_list.png" alt="Meal list" width="250"> | <img src="screenshots/meal_detail.png" alt="Meal details" width="250"> |
-| Browse meal categories and search meals by name | See all meals in the chosen category | Read the full recipe and save it to favorites |
+| Home | Meal list | Meal details | Favourites |
+|:---:|:---:|:---:|:---:|
+| <img src="screenshots/home.png" alt="Home" width="250"> | <img src="screenshots/meal_list.png" alt="Meal list" width="250"> | <img src="screenshots/meal_detail.png" alt="Meal details" width="250"> | <img src="screenshots/favorites.png" alt="Favourites" width="250"> |
+| Browse meal categories | See all meals in a category (Beef) | Read a meal's ingredients and recipe, and tap the heart to save it | View all saved favourite meals |
 
 ## Optional extensions
 
